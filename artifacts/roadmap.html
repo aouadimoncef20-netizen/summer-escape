@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summer Escape — Development Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ─── Tokens ─── */
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-alt: #f0f2f5;
+    --border: #e2e6eb;
+    --border-subtle: #edf0f3;
+    --text: #1a2332;
+    --text-secondary: #5a6a7e;
+    --text-muted: #8896a7;
+    --accent: #2563eb;
+    --accent-light: #dbeafe;
+    --accent-hover: #1d4ed8;
+    --critical: #dc2626;
+    --critical-bg: #fef2f2;
+    --critical-border: #fecaca;
+    --important: #d97706;
+    --important-bg: #fffbeb;
+    --important-border: #fde68a;
+    --enhancement: #059669;
+    --enhancement-bg: #ecfdf5;
+    --enhancement-border: #a7f3d0;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1219;
+      --surface: #1a1f2e;
+      --surface-alt: #222838;
+      --border: #2d3548;
+      --border-subtle: #252d3e;
+      --text: #e8ecf1;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #60a5fa;
+      --accent-light: #1e3a5f;
+      --accent-hover: #93bbfd;
+      --critical: #f87171;
+      --critical-bg: #2d1b1b;
+      --critical-border: #5c2626;
+      --important: #fbbf24;
+      --important-bg: #2d2612;
+      --important-border: #5c4d1a;
+      --enhancement: #34d399;
+      --enhancement-bg: #122d22;
+      --enhancement-border: #1a5c3a;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1219;
+    --surface: #1a1f2e;
+    --surface-alt: #222838;
+    --border: #2d3548;
+    --border-subtle: #252d3e;
+    --text: #e8ecf1;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #60a5fa;
+    --accent-light: #1e3a5f;
+    --accent-hover: #93bbfd;
+    --critical: #f87171;
+    --critical-bg: #2d1b1b;
+    --critical-border: #5c2626;
+    --important: #fbbf24;
+    --important-bg: #2d2612;
+    --important-border: #5c4d1a;
+    --enhancement: #34d399;
+    --enhancement-bg: #122d22;
+    --enhancement-border: #1a5c3a;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  /* ─── Reset & Base ─── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── Header ─── */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+  }
+  .header h1 {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .header h1 span {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .header-stats {
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .header-stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .header-stat strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ─── Phase Nav ─── */
+  .phase-nav {
+    position: sticky;
+    top: 69px;
+    z-index: 90;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .phase-nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .phase-nav-inner::-webkit-scrollbar { display: none; }
+  .phase-nav a {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+  }
+  .phase-nav a:hover { color: var(--text-secondary); }
+  .phase-nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .phase-nav a .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+
+  /* ─── Main Layout ─── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+  }
+
+  /* ─── Summary Bar ─── */
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .summary-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .summary-card-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .summary-card-value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .summary-card-value.critical { color: var(--critical); }
+  .summary-card-value.important { color: var(--important); }
+  .summary-card-value.enhancement { color: var(--enhancement); }
+  .summary-card-value.accent { color: var(--accent); }
+  .summary-card-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* ─── Phase Section ─── */
+  .phase {
+    margin-bottom: 48px;
+  }
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .phase-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-light);
+    padding: 2px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .phase-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .phase-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .phase-progress {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .phase-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.3s;
+  }
+
+  /* ─── Task Group ─── */
+  .task-group {
+    margin-bottom: 24px;
+  }
+  .task-group-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .task-group-title::before {
+    content: '';
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ─── Task ─── */
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .task {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    align-items: start;
+    padding: 8px 12px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    font-size: 14px;
+    line-height: 1.5;
+    transition: border-color 0.15s;
+    cursor: default;
+  }
+  .task:hover {
+    border-color: var(--border);
+  }
+  .task input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: var(--accent);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .task.done {
+    opacity: 0.5;
+  }
+  .task.done .task-text {
+    text-decoration: line-through;
+  }
+  .task-text code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--surface-alt);
+    padding: 1px 5px;
+    border-radius: 3px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .task-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tag-critical {
+    background: var(--critical-bg);
+    color: var(--critical);
+    border: 1px solid var(--critical-border);
+  }
+  .tag-important {
+    background: var(--important-bg);
+    color: var(--important);
+    border: 1px solid var(--important-border);
+  }
+  .tag-enhancement {
+    background: var(--enhancement-bg);
+    color: var(--enhancement);
+    border: 1px solid var(--enhancement-border);
+  }
+
+  /* ─── Divider ─── */
+  .phase-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0;
+  }
+
+  /* ─── Timeline ─── */
+  .timeline {
+    margin-top: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+  }
+  .timeline h2 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .timeline-grid {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 0;
+  }
+  .timeline-week {
+    padding: 10px 0;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .timeline-items {
+    padding: 10px 0 10px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .timeline-items:last-child { border-bottom: none; }
+
+  /* ─── Footer ─── */
+  .footer-note {
+    text-align: center;
+    padding: 48px 32px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 768px) {
+    .header-inner { padding: 12px 16px; }
+    .header-stats { display: none; }
+    .phase-nav { top: 57px; }
+    .phase-nav-inner { padding: 0 16px; }
+    .main { padding: 20px 16px; }
+    .summary-bar { grid-template-columns: 1fr 1fr; }
+    .phase-desc { display: none; }
+    .timeline { padding: 20px; }
+    .timeline-grid { grid-template-columns: 70px 1fr; }
+  }
+
+  /* ─── Reduced Motion ─── */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition-duration: 0s !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── Header ─── -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-icon">✈</div>
+      <h1>Summer Escape <span>Roadmap</span></h1>
+    </div>
+    <div class="header-stats">
+      <div class="header-stat"><strong>11</strong> phases</div>
+      <div class="header-stat"><strong>230+</strong> tasks</div>
+      <div class="header-stat"><strong>6–8</strong> weeks est.</div>
+    </div>
+  </div>
+</header>
+
+<!-- ─── Phase Nav ─── -->
+<nav class="phase-nav">
+  <div class="phase-nav-inner">
+    <a href="#phase-1"><span class="num">01</span>Foundation</a>
+    <a href="#phase-2"><span class="num">02</span>Accessibility</a>
+    <a href="#phase-3"><span class="num">03</span>Dark Mode</a>
+    <a href="#phase-4"><span class="num">04</span>Animations</a>
+    <a href="#phase-5"><span class="num">05</span>Components</a>
+    <a href="#phase-6"><span class="num">06</span>Performance</a>
+    <a href="#phase-7"><span class="num">07</span>UX & Forms</a>
+    <a href="#phase-8"><span class="num">08</span>Pages</a>
+    <a href="#phase-9"><span class="num">09</span>CSS System</a>
+    <a href="#phase-10"><span class="num">10</span>Architecture</a>
+    <a href="#phase-11"><span class="num">11</span>Content</a>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ─── Summary ─── -->
+<div class="summary-bar">
+  <div class="summary-card">
+    <div class="summary-card-label">Critical</div>
+    <div class="summary-card-value critical">38</div>
+    <div class="summary-card-note">Bugs, legal, broken data</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-card-label">Important</div>
+    <div class="summary-card-value important">62</div>
+    <div class="summary-card-note">a11y, UX, SEO, consistency</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-card-label">Enhancements</div>
+    <div class="summary-card-value enhancement">130+</div>
+    <div class="summary-card-note">Polish, new features, content</div>
+  </div>
+  <div class="summary-card">
+    <div class="summary-card-label">Components</div>
+    <div class="summary-card-value accent">40</div>
+    <div class="summary-card-note">35 components + 9 hooks</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 1 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="phase" id="phase-1">
+  <div class="phase-header">
+    <span class="phase-num">01</span>
+    <h2 class="phase-title">Foundation & Critical Fixes</h2>
+    <span class="phase-desc">Broken things, legal, SEO meta</span>
+  </div>
+  <div class="phase-progress"><div class="phase-progress-fill" style="width: 0%"></div></div>
+
+  <div class="task-group">
+    <div class="task-group-title">Bug Fixes</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text"><code>FAQ.jsx</code> line 14 — <code>columns</code> prop is dead code (always renders '1fr'). Fix or remove.</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>site.js</code> — Featured package references Italy/Greece which aren't destinations. Replace with real package.</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>site.js</code> — <code>emailAlt: 'help@travel.com'</code> is a placeholder domain. Fix to brand domain.</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>site.js</code> — Phone <code>+213 (0) 555 123 456</code> uses US fiction prefix. Replace with real number.</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>ErrorBoundary.jsx</code> — "Reload Page" only clears React state, doesn't reload. Use <code>window.location.reload()</code>.</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>App.jsx</code> SEO — <code>dest.about?.intro</code> doesn't exist (about is an array). Fix meta description fallback.</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>Contact.jsx</code> — Social links all <code>href="#/"</code> — placeholders. Add real URLs or hide.</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Legal & Compliance</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <strong>Privacy Policy</strong> page <span class="task-tag tag-critical">required</span></span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <strong>Terms & Conditions</strong> page</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <strong>Cookie Policy</strong> page</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add cookie consent banner (GDPR/ePrivacy)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add legal page links to footer in <code>site.js</code></span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">SEO — Open Graph & Twitter Cards</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>og:title</code>, <code>og:description</code>, <code>og:image</code>, <code>og:url</code>, <code>og:type</code> meta tags</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>twitter:card</code>, <code>twitter:title</code>, <code>twitter:description</code>, <code>twitter:image</code></span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add destination-specific OG images</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Set <code>document.title</code> for 404 page: "Page Not Found — Summer Escape Travel"</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">SEO — Structured Data (JSON-LD)</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>Organization</code> schema (name, logo, address, phone, social)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>FAQPage</code> schema on every page with FAQs</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>BreadcrumbList</code> schema for navigation</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>TouristTrip</code> / <code>TravelAction</code> schema for packages</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>LocalBusiness</code> schema for the Algiers office</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Data Completeness</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>seoTitle</code> and <code>seoDescription</code> to each destination</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>alt</code> text to all image references in data files</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>tags</code> / <code>categories</code> to destinations (beach, adventure, culture, family)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>coordinates</code> (lat/lng) for future map integration</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Fix <code>reviewsCount</code> — change from string to number, format in component</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Fix inconsistent <code>duration</code> between destination-level and package-level</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Make <code>relatedDestinations()</code> smarter (same continent, similar price)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add real social profile URLs; deduplicate footer links</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 2 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="phase" id="phase-2">
+  <div class="phase-header">
+    <span class="phase-num">02</span>
+    <h2 class="phase-title">Accessibility</h2>
+    <span class="phase-desc">WCAG 2.1 AA compliance</span>
+  </div>
+  <div class="phase-progress"><div class="phase-progress-fill" style="width: 0%"></div></div>
+
+  <div class="task-group">
+    <div class="task-group-title">Reduced Motion — 9 Components Need <code>prefers-reduced-motion</code></div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text"><code>AnimatedSection.jsx</code> — Check <code>useReducedMode()</code>, skip animation, show content immediately</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>TextReveal.jsx</code> — Show full text immediately, no character/word animation</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>SmoothReveal.jsx</code> — Show content immediately</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>StaggerReveal.jsx</code> — Show all children immediately</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>MagneticButton.jsx</code> — Disable cursor-follow effect</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>ImageParallax.jsx</code> — Show image at final position</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>DestinationExplorer.jsx</code> — Show content immediately, no parallax</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>HorizontalScroller.jsx</code> — Pause auto-scroll</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>ParallaxHero.jsx</code> — Complete the scroll indicator guard</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">ARIA Landmarks & Semantics</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Wrap each page's content in <code>&lt;main&gt;</code></span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>aria-roledescription="carousel"</code> to HorizontalScroller instances</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>aria-label</code> on floating scroll ring, dot navigation, scroll indicator</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>aria-invalid</code> + <code>aria-errormessage</code> on form validation errors</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>aria-live="polite"</code> on filter results count ("Showing X packages")</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>role="list"</code> / <code>role="listitem"</code> on itinerary timeline</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Keyboard Navigation</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <strong>focus trap</strong> in BookingModal (currently only Escape works)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <strong>focus trap</strong> in Navbar mobile menu</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Ensure all interactive elements have visible <code>:focus-visible</code></span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add keyboard arrow navigation for HorizontalScroller</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add arrow key navigation between FAQ accordion items</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Screen Reader Support</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>&lt;caption&gt;</code> to comparison table, <code>scope</code> on <code>&lt;th&gt;</code></span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>aria-label</code> on custom div elements (scroll indicator, dots)</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 3 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="phase" id="phase-3">
+  <div class="phase-header">
+    <span class="phase-num">03</span>
+    <h2 class="phase-title">Dark Mode</h2>
+    <span class="phase-desc">CSS variable architecture ready — just add overrides</span>
+  </div>
+  <div class="phase-progress"><div class="phase-progress-fill" style="width: 0%"></div></div>
+
+  <div class="task-group">
+    <div class="task-group-title">Token System</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>prefers-color-scheme: dark</code> media block redefining all color tokens</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>[data-theme="dark"]</code> manual toggle override</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>[data-theme="light"]</code> guard (explicit light wins over dark OS)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Define dark palette: swap surfaces (white→dark gray), text (dark→light), keep brand colors</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Toggle Component</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Create <code>ThemeToggle.jsx</code> (sun/moon icon button)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add to Navbar (right side, before CTA)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Store preference in <code>localStorage</code>, read on mount</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Default to <code>prefers-color-scheme</code> when no stored preference</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Dark Mode Fixes</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Test and fix gradient backgrounds (many use light-only colors)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Test glassmorphism effects (need darker backgrounds to work)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Test card shadows (may need stronger shadows)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Test image overlays, form inputs, BookingModal, SplashScreen</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Fix DestinationExplorer gradient overlays</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 4 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="phase" id="phase-4">
+  <div class="phase-header">
+    <span class="phase-num">04</span>
+    <h2 class="phase-title">Animation & Effects Consolidation</h2>
+    <span class="phase-desc">Unify 4 overlapping reveal systems</span>
+  </div>
+  <div class="phase-progress"><div class="phase-progress-fill" style="width: 0%"></div></div>
+
+  <div class="task-group">
+    <div class="task-group-title">Reveal Component Merge</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Consolidate into 2 components: <strong>Reveal</strong> (single) + <strong>StaggerReveal</strong> (group)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Merge AnimatedSection + SmoothReveal into Reveal (all 7 animation variants)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>prefers-reduced-motion</code> to unified Reveal</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>will-change</code> cleanup after animation completes</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Update all page imports to unified components</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Delete AnimatedSection.jsx, SmoothReveal.jsx after migration</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Counter Merge</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Merge Counter + ScrollCounter into one with configurable easing/duration/threshold</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Delete ScrollCounter.jsx after migration</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Other Consolidation</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Extract shared <code>CtaButtons</code> from CTASection + PageHero</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Move <code>useParallax.js</code> from components/ to hooks/</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">New Effects <span class="task-tag tag-enhancement">enhancement</span></div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Page transition variations (slide left/right for forward/back navigation)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Text scramble effect on hero titles (characters randomize before settling)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Cursor trail (subtle particle trail following cursor on desktop)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Card flip on package cards (3D transform to show details)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Sticky scroll sections ("How It Works" pins while content scrolls through)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Image reveal wipe (diagonal clip-path instead of fade)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Loading skeleton shimmer placeholders for images and content</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Gradient mesh animated background for home hero</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Scroll-linked section color shifts (subtle hue rotation)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Cursor hotspot glow (elements glow when cursor is nearby)</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 5 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="phase" id="phase-5">
+  <div class="phase-header">
+    <span class="phase-num">05</span>
+    <h2 class="phase-title">Component Improvements</h2>
+    <span class="phase-desc">Fix existing + build new</span>
+  </div>
+  <div class="phase-progress"><div class="phase-progress-fill" style="width: 0%"></div></div>
+
+  <div class="task-group">
+    <div class="task-group-title">Component Fixes</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text"><code>ImageParallax.jsx</code> — Use project's <code>Img</code> component instead of raw <code>&lt;img&gt;</code> (WebP support)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>HorizontalScroller.jsx</code> — Add <code>onTouchMove</code> / <code>onTouchEnd</code> (touch drag broken)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>ParallaxHero.jsx</code> — Replace <code>setScrollY</code> on rAF with <code>useRef</code> + DOM manipulation</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>BookingModal.jsx</code> — Add loading/success/error states; integrate with leads.js</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>BookingContext.jsx</code> — Memoize value, add states, add <code>clearBooking()</code></span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>Gallery.jsx</code> — Replace inline <code>onMouseEnter</code>/<code>onMouseLeave</code> with CSS <code>:hover</code></span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>TestimonialCard.jsx</code> — Fix double-quote rendering</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><code>Stars.jsx</code> — Add half-star support (4.6 currently shows 5 stars)</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">New Components to Build</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>Skeleton.jsx</strong> — Reusable shimmer skeleton (lines, circles, rectangles)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>Toast.jsx</strong> — Notification toast for form success/error feedback</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>ThemeProvider.jsx</strong> — Context for dark/light with <code>useTheme()</code> hook</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>SearchModal.jsx</strong> — Global search overlay (Cmd+K / Ctrl+K)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>Breadcrumbs.jsx</strong> — Accessible breadcrumb with JSON-LD</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>CookieConsent.jsx</strong> — GDPR cookie consent banner</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>MapView.jsx</strong> — Interactive map (Google Maps / Mapbox)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>LazyImage.jsx</strong> — Enhanced Img with blur-up placeholder + retry</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 6 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="phase" id="phase-6">
+  <div class="phase-header">
+    <span class="phase-num">06</span>
+    <h2 class="phase-title">Performance & Optimization</h2>
+    <span class="phase-desc">Make it fast</span>
+  </div>
+  <div class="phase-progress"><div class="phase-progress-fill" style="width: 0%"></div></div>
+
+  <div class="task-group">
+    <div class="task-group-title">Image Optimization</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>loading="lazy"</code> to ALL images below the fold</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add explicit <code>width</code> / <code>height</code> to prevent CLS</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>srcSet</code> / <code>sizes</code> for responsive images (at least hero)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Convert all .jpg/.png to use <code>toWebp()</code> pipeline</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add blur-up placeholders (tiny base64 or CSS gradient)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Preload hero image (<code>&lt;link rel="preload" as="image"&gt;</code>)</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Bundle Optimization</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Lazy-load below-fold heavy sections (DestinationExplorer)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>React.memo()</code> to pure presentational components</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>useMemo</code> to filtered/sorted arrays in Packages.jsx</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>useCallback</code> to event handlers passed as props</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Scroll & Rendering</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Replace <code>will-change: transform</code> — apply only during animation, remove after</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Use <code>content-visibility: auto</code> on below-fold sections</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Batch DOM reads/writes to avoid layout thrashing</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Print Styles</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>@media print</code>: hide nav, footer, scroll UI, modals</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Show full content without animations, force background images</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add page header/footer with URL and date</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 7 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="phase" id="phase-7">
+  <div class="phase-header">
+    <span class="phase-num">07</span>
+    <h2 class="phase-title">UX & Form Improvements</h2>
+    <span class="phase-desc">Smooth, trustworthy interactions</span>
+  </div>
+  <div class="phase-progress"><div class="phase-progress-fill" style="width: 0%"></div></div>
+
+  <div class="task-group">
+    <div class="task-group-title">Form Validation</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Create shared <code>useFormValidation</code> hook (required, email, phone, minLength)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add inline error messages under each field (not just a single chip)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>aria-invalid</code> + red border on invalid fields</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Improve email regex (current <code>.+@.+\..+</code> is too weak)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add phone number format validation</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Error Handling</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>try/catch</code> around ALL <code>submitLead()</code> calls (Newsletter, Contact, Booking)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Show error message with retry option on failure</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add timeout handling (AbortController)</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Booking Flow</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Connect BookingContext to leads.js — <code>submitBooking()</code> calls <code>submitLead()</code></span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add booking confirmation screen with summary + reference number</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Persist booking progress in localStorage (resume later)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add step indicator (1/4, 2/4, etc.) in the modal</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Lead Capture & Flash Sale</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add honeypot field + 30s cooldown for spam protection</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add lead status tracking (new/contacted/converted)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Flash Sale: connect to real data or remove — add "Sale Ended" state</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Micro-interactions <span class="task-tag tag-enhancement">enhancement</span></div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Button press scale (<code>:active { transform: scale(0.97) }</code>)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Input focus glow ring animation</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Success checkmark SVG path draw after form submission</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Link underline slide-in on hover</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Rating star fill animation on hover</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 8 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="phase" id="phase-8">
+  <div class="phase-header">
+    <span class="phase-num">08</span>
+    <h2 class="phase-title">Page-by-Page Enhancements</h2>
+    <span class="phase-desc">Per-page improvements</span>
+  </div>
+  <div class="phase-progress"><div class="phase-progress-fill" style="width: 0%"></div></div>
+
+  <div class="task-group">
+    <div class="task-group-title">Home Page (648 lines → split into sections)</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Split into sub-components: HeroSection, WhyUsSection, DestinationsShowcase, FeaturedPackage, OffersSection, HowItWorksSection</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add destination search bar in hero (autocomplete)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add sticky "Book Now" CTA after scrolling past hero</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add social proof ticker ("Ahmed just booked Bali • 2 hours ago")</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Destinations Page</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add filter/sort controls (price, rating, duration, continent)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add map view toggle (grid vs. map)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Fix duplicate rendering (scroller + grid both render all cards)</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Destination Details</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Fix hardcoded image map — move to destination data</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add scroll-to-section for anchor links with navbar offset</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add image lightbox for gallery (click to enlarge, swipe)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add sticky sidebar with quick-info + booking CTA</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add share buttons (WhatsApp, Facebook, Twitter, copy link)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Make itinerary collapsible (expand/collapse each day)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add PDF download button for itinerary</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Packages Page</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Fix comparison table accessibility</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add package comparison (select 2, side-by-side)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add group booking calculator (price × N travelers)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add "Customize This Package" CTA</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">About, Contact, NotFound, New Pages</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>About:</strong> Unify animation system; add team member detail modal; add company timeline</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>Contact:</strong> Try/catch on submitLead; replace map placeholder; add WhatsApp floating button</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>NotFound:</strong> Add search input; add &lt;main&gt; landmark; replace inline event handlers with CSS</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>New:</strong> Blog/Travel Tips page, Gallery page, Testimonials page</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 9 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="phase" id="phase-9">
+  <div class="phase-header">
+    <span class="phase-num">09</span>
+    <h2 class="phase-title">CSS Architecture & Design System</h2>
+    <span class="phase-desc">Clean up and extend</span>
+  </div>
+  <div class="phase-progress"><div class="phase-progress-fill" style="width: 0%"></div></div>
+
+  <div class="task-group">
+    <div class="task-group-title">File Splitting (index.css: 925 lines)</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Split into: <code>tokens.css</code>, <code>base.css</code>, <code>components.css</code>, <code>layout.css</code>, <code>animations.css</code>, <code>navbar.css</code>, <code>footer.css</code>, <code>pages.css</code>, <code>responsive.css</code></span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Token Extensions</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>--success</code>, <code>--warning</code> semantic color tokens</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>--z-*</code> z-index scale variables (currently ad-hoc)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>--transition-*</code> timing tokens</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>--shadow-*</code> and <code>--gradient-*</code> token scales</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Responsive Improvements</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add 480px and 640px breakpoints (small phones)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add intermediate 2-col for .bento-grid on tablets</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Fix .grid-6 jump (currently 2→3→6, add 4-col intermediate)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Test horizontal scroller, booking modal, comparison table on mobile</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Missing Utilities</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>.input:disabled</code>, <code>.input.error</code>, <code>.input.success</code> states</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>textarea</code> custom styling; remove duplicate <code>:focus-visible</code> rules</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>.sr-only</code> and <code>.truncate</code> utility classes</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 10 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="phase" id="phase-10">
+  <div class="phase-header">
+    <span class="phase-num">10</span>
+    <h2 class="phase-title">Architecture & Code Quality</h2>
+    <span class="phase-desc">Long-term maintainability</span>
+  </div>
+  <div class="phase-progress"><div class="phase-progress-fill" style="width: 0%"></div></div>
+
+  <div class="task-group">
+    <div class="task-group-title">Code Organization</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Create barrel exports (<code>components/index.js</code>)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Group into directories: <code>ui/</code>, <code>layout/</code>, <code>sections/</code></span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Extract shared utilities to <code>src/utils/</code></span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Create <code>src/config/</code> for EmailJS, analytics, API endpoints</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Missing <code>key</code> Props (20+ instances)</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>Home.jsx</strong> — TestimonialCard maps missing keys</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>DestinationDetails.jsx</strong> — experiences, food, reviews maps</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>About.jsx</strong> — values, process, team, testimonials maps</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text"><strong>Contact.jsx</strong> — cards, advantages, social maps</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">State & Performance</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add <code>useMemo</code> to filtered arrays in Packages.jsx</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Memoize BookingContext value with <code>useMemo</code></span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Consider <code>useReducer</code> for complex form state</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Future — TypeScript & Testing</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add TypeScript config + type definitions for all data shapes</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Convert leaf components first (Stars, Img, SectionHeading)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add Jest + React Testing Library for hooks and utilities</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Component tests for critical paths (booking, contact, nav)</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Analytics & Monitoring</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Add GA4 or Plausible on route changes</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add error monitoring (Sentry)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add Core Web Vitals performance monitoring</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- PHASE 11 -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="phase" id="phase-11">
+  <div class="phase-header">
+    <span class="phase-num">11</span>
+    <h2 class="phase-title">Content & Images</h2>
+    <span class="phase-desc">Fill in the placeholders — ongoing</span>
+  </div>
+  <div class="phase-progress"><div class="phase-progress-fill" style="width: 0%"></div></div>
+
+  <div class="task-group">
+    <div class="task-group-title">Images Needed</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Replace all placeholder images with real travel photography</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add hero images for each destination (5 destinations)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add team member photos, office photos, food/cuisine photos</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add gallery images (6 per destination minimum = 30+)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add OG images (1200×630) for each page/destination</span></label>
+    </div>
+  </div>
+
+  <div class="task-group">
+    <div class="task-group-title">Copywriting</div>
+    <div class="task-list">
+      <label class="task"><input type="checkbox"><span class="task-text">Review and polish all destination descriptions</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Add real testimonials (currently all fabricated 5-star)</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Write blog articles for SEO content marketing</span></label>
+      <label class="task"><input type="checkbox"><span class="task-text">Write travel guides per destination</span></label>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Timeline ─── -->
+<div class="timeline">
+  <h2>📅 Recommended Implementation Order</h2>
+  <div class="timeline-grid">
+    <div class="timeline-week">Week 1</div>
+    <div class="timeline-items">Phase 1 — Critical fixes, legal pages, SEO meta tags</div>
+    <div class="timeline-week">Week 1–2</div>
+    <div class="timeline-items">Phase 2 — Accessibility (reduced motion, ARIA, keyboard nav)</div>
+    <div class="timeline-week">Week 2</div>
+    <div class="timeline-items">Phase 3 — Dark mode token system + toggle</div>
+    <div class="timeline-week">Week 2–3</div>
+    <div class="timeline-items">Phase 4 — Animation consolidation, reveal merge, new effects</div>
+    <div class="timeline-week">Week 3</div>
+    <div class="timeline-items">Phase 5 — Component fixes + new components (Skeleton, Toast, Theme)</div>
+    <div class="timeline-week">Week 3–4</div>
+    <div class="timeline-items">Phase 6 — Performance (images, bundle, scroll, print styles)</div>
+    <div class="timeline-week">Week 4</div>
+    <div class="timeline-items">Phase 7 — UX & forms (validation, error handling, booking flow)</div>
+    <div class="timeline-week">Week 4–5</div>
+    <div class="timeline-items">Phase 8 — Page-by-page enhancements</div>
+    <div class="timeline-week">Week 5</div>
+    <div class="timeline-items">Phase 9 — CSS architecture cleanup + responsive fixes</div>
+    <div class="timeline-week">Week 5–6</div>
+    <div class="timeline-items">Phase 10 — Architecture (barrel exports, keys, TypeScript prep)</div>
+    <div class="timeline-week">Ongoing</div>
+    <div class="timeline-items">Phase 11 — Content, images, copywriting, blog</div>
+  </div>
+</div>
+
+<div class="footer-note">
+  Generated from full codebase audit across 40 files · 35 components · 9 hooks · 4 data files<br>
+  <span id="task-count"></span>
+</div>
+
+</main>
+
+<script>
+  // ─── Phase nav active state ───
+  const navLinks = document.querySelectorAll('.phase-nav a');
+  const phases = document.querySelectorAll('.phase');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-100px 0px -60% 0px', threshold: 0 });
+
+  phases.forEach(phase => observer.observe(phase));
+
+  // ─── Checkbox persistence + count ───
+  const STORAGE_KEY = 'summer-escape-roadmap-checks';
+  const checkboxes = document.querySelectorAll('.task input[type="checkbox"]');
+
+  function loadChecks() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch { return {}; }
+  }
+  function saveChecks(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
+  }
+
+  const saved = loadChecks();
+  let count = 0;
+
+  checkboxes.forEach((cb, i) => {
+    cb.id = 'task-' + i;
+    if (saved[i]) {
+      cb.checked = true;
+      cb.closest('.task').classList.add('done');
+      count++;
+    }
+    cb.addEventListener('change', () => {
+      const data = loadChecks();
+      const task = cb.closest('.task');
+      if (cb.checked) {
+        data[i] = true;
+        task.classList.add('done');
+        count++;
+      } else {
+        delete data[i];
+        task.classList.remove('done');
+        count--;
+      }
+      saveChecks(data);
+      updateCount();
+    });
+  });
+
+  function updateCount() {
+    const el = document.getElementById('task-count');
+    if (el) el.textContent = count + ' of ' + checkboxes.length + ' tasks completed';
+  }
+  updateCount();
+</script>
+
+</body>
+</html>

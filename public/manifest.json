@@ -1,10 +1,12 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "id": "/",
+  "short_name": "Summer Escape",
+  "name": "Summer Escape Travel — Luxury Vacations",
+  "description": "Curating luxury escapes to Bali, Dubai, Spain, Tunisia and Tanzania since 2012.",
   "icons": [
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "32x32",
       "type": "image/x-icon"
     },
     {
@@ -18,8 +20,27 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "orientation": "portrait-primary",
+  "categories": ["travel", "lifestyle"],
+  "theme_color": "#2B7FFF",
+  "background_color": "#FAFAF7",
+  "shortcuts": [
+    {
+      "name": "Destinations",
+      "short_name": "Destinations",
+      "description": "Explore our five destinations",
+      "url": "/destinations",
+      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Travel Packages",
+      "short_name": "Packages",
+      "description": "Browse all-inclusive packages",
+      "url": "/packages",
+      "icons": [{ "src": "logo192.png", "sizes": "192x192" }]
+    }
+  ]
 }
